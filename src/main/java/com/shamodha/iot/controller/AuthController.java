@@ -5,10 +5,7 @@ import com.shamodha.iot.service.AuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Mono;
 
 /**
@@ -47,5 +44,10 @@ public class AuthController {
         return authService.refreshToken(dto.getRefreshToken())
                 .map(ResponseEntity::ok)
                 .onErrorResume(e -> Mono.just(ResponseEntity.status(401).build()));
+    }
+
+    @GetMapping("/test")
+    public String test() {
+        return "Iot Service working..!";
     }
 }
