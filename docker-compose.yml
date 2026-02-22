@@ -33,10 +33,3 @@ services:
       SPRING_R2DBC_USERNAME: root
       SPRING_R2DBC_PASSWORD: IoT@Secure#2026!DB
       SPRING_DATA_REDIS_HOST: redis-cache
-
-  watchtower:
-    image: containrrr/watchtower
-    container_name: watchtower
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-    command: --interval 300

@@ -48,6 +48,6 @@ public class AuthController {
 
     @GetMapping("/health")
     public String test() {
-        return "Iot Service health is good..!";
+        return "Iot Service health is Good..!";
     }
 }
