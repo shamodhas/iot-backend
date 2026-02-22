@@ -46,8 +46,8 @@ public class AuthController {
                 .onErrorResume(e -> Mono.just(ResponseEntity.status(401).build()));
     }
 
-    @GetMapping("/test")
+    @GetMapping("/health")
     public String test() {
-        return "Iot Service working..!";
+        return "Iot Service health is good..!";
     }
 }
